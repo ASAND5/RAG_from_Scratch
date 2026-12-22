@@ -80,7 +80,7 @@ async function start() {
     $("list").replaceChildren(...files.map(f => Object.assign(document.createElement("li"), {textContent:f})));
     $("offline").hidden = true;
     $("files").hidden = $("footer").hidden = false;
-  } catch { offline(); }
+    } catch (e) { console.error(e); offline(); }
 }
 $("box").addEventListener("keydown", async e => {
   if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
