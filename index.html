@@ -76,8 +76,7 @@ async function start() {
     email = c.email;
     if (!c.api_url) return offline();
     api = c.api_url;
-    await call("/status");
-    const {files} = await call("/files");
+    const files = (await call("/sources")).map(s => s.file);
     $("list").replaceChildren(...files.map(f => Object.assign(document.createElement("li"), {textContent:f})));
     $("offline").hidden = true;
     $("files").hidden = $("footer").hidden = false;
@@ -96,12 +95,12 @@ $("box").addEventListener("keydown", async e => {
     const d = await call("/ask", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({question})}, 95000);
     out.textContent = d.answer;
-    if (d.sources.length) add("src", "Sources: " + d.sources.join(", "));
+    if (d.sources.length) add("src", "Sources: " + [...new Set(d.sources.map(s => `${s.file} (p. ${s.page})`))].join(", "));
   } catch (err) {
     if (err.status === 429) out.textContent = err.message;
     else if (err.status) out.textContent = "That prompt could not be answered. Please try again.";
     else {
-      try { await call("/status"); out.textContent = "That took too long. Please try again."; }
+      try { await call("/sources"); out.textContent = "That took too long. Please try again."; }
       catch { out.textContent = "The session has ended."; offline(); }
     }
   }
