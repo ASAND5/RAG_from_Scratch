@@ -50,7 +50,7 @@ textarea:focus{outline:2px solid var(--accent)}
 </footer>
 <script>
 const $ = id => document.getElementById(id);
-let api = "", email = "[email address]", busy = false;
+let api = "", email = "abrarparash@gmail.com", busy = false;
 
 const add = (cls, text) => {
   const el = document.createElement("div");
@@ -65,7 +65,12 @@ async function call(path, options = {}, ms = 10000) {
   return data;
 }
 function offline() {
-  $("offline").textContent = `Unfortunately you cannot access the RAG pipeline now. You can email Abrar at ${email} for a session.`;
+  const a = document.createElement("a");
+  a.href = "mailto:" + email + "?subject=RAG%20session%20request";
+  a.textContent = email;
+  $("offline").replaceChildren(
+  "Unfortunately you cannot access the RAG pipeline now. You can email Abrar at ",
+  a, " for a session.");
   $("offline").hidden = false;
   $("footer").hidden = $("files").hidden = true;
 }
