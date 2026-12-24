@@ -93,7 +93,8 @@ async function start() {
     email = c.email;
     if (!c.api_url) return offline();
     api = c.api_url;
-    const files = (await call("/sources")).map(s => s.file);
+    const live = await call("/sources");   // also checks the server is alive
+    const files = c.sources?.length ? c.sources : live.map(s => s.file);
     $("list").replaceChildren(...files.map(f => Object.assign(document.createElement("li"), {textContent:f})));
     $("offline").hidden = true;
     $("files").hidden = $("footer").hidden = false;
