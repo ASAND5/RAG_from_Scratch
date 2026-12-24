@@ -52,23 +52,34 @@ dd{margin:0;overflow-wrap:anywhere}
     <article class="model">
       <h2>Model 1: Embedding model</h2>
       <dl>
-        <dt>Name</dt><dd>[model name]</dd>
-        <dt>What it does</dt><dd>Turns every piece of your documents, and every question, into a list of numbers so similar meanings can be matched.</dd>
-        <dt>Input</dt><dd>[text chunks and questions]</dd>
-        <dt>Output</dt><dd>[vector size, saved in the JSON index]</dd>
-        <dt>Where it runs</dt><dd>[Google Colab]</dd>
-        <dt>Why it was chosen</dt><dd>[your reason]</dd>
+        <dt>Name</dt>
+        <dd>multilingual-e5-large</dd>
+        <dt>What it does</dt>
+        <dd>Encodes document chunks and queries into dense semantic embeddings for similarity-based retrieval.</dd>
+        <dt>Input</dt>
+        <dd>Document text chunks and user queries.</dd>
+        <dt>Output</dt>
+        <dd>1024-dimensional dense embedding vectors serialized in the JSON index.</dd>
+        <dt>Where it runs</dt>
+        <dd>Google Colab.</dd>
+        <dt>Why it was chosen</dt>
+        <dd>Provides strong cross-lingual semantic retrieval across English and Bengali with high-dimensional representations suited to heterogeneous RAG corpora.</dd>
       </dl>
     </article>
     <article class="model">
       <h2>Model 2: Language model</h2>
       <dl>
-        <dt>Name</dt><dd>[Qwen model name]</dd>
-        <dt>What it does</dt><dd>Reads the best-matching passages and writes the answer, using only that text.</dd>
-        <dt>Input</dt><dd>[question plus retrieved passages]</dd>
-        <dt>Output</dt><dd>[answer with sources]</dd>
-        <dt>Where it runs</dt><dd>[Google Colab GPU]</dd>
-        <dt>Why it was chosen</dt><dd>[your reason]</dd>
+        <dt>Name</dt><dd>Qwen3.5-4B</dd>
+        <dt>What it does</dt>
+        <dd>Reads the best-matching passages and writes the answer, using only that text.</dd>
+        <dt>Input</dt>
+        <dd>Question plus retrieved passages.</dd>
+        <dt>Output</dt>
+        <dd>Grounded answer with sources.</dd>
+        <dt>Where it runs</dt>
+        <dd>Google Colab NVIDIA Tesla T4 GPU.</dd>
+        <dt>Why it was chosen</dt>
+        <dd>Delivers strong instruction following (89.8% IFEval), a 262K native context window, and 201-language support in a fast, hybrid Gated DeltaNet architecture that fits comfortably on a Tesla T4 GPU.</dd>
       </dl>
     </article>
   </section>
