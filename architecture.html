@@ -28,7 +28,8 @@ h1{text-align:center;font-size:2.2rem;line-height:1.25;margin:0 0 .3rem}
   background:var(--card);border:1px dashed var(--line);border-radius:14px}
 #diagram svg,#diagram img{max-width:100%;height:auto}
 .models{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.model{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem}
+.model:last-child:nth-child(odd){grid-column:1 / -1}
+@media(max-width:700px){.models{grid-template-columns:1fr}}
 h2{font-size:1.3rem;margin:0 0 .8rem}
 dt{font-weight:bold;margin-top:.8rem}
 dd{margin:0;overflow-wrap:anywhere}
@@ -63,22 +64,6 @@ dd{margin:0;overflow-wrap:anywhere}
         <dd>Google Colab.</dd>
         <dt>Why it was chosen</dt>
         <dd>Provides strong cross-lingual semantic retrieval across English and Bengali with high-dimensional representations suited to heterogeneous RAG corpora.</dd>
-      </dl>
-    </article>
-    <article class="model">
-      <h2>Model 2: Language model</h2>
-      <dl>
-        <dt>Name</dt><dd>Qwen3.5-4B</dd>
-        <dt>What it does</dt>
-        <dd>Reads the best-matching passages and writes the answer, using only that text.</dd>
-        <dt>Input</dt>
-        <dd>Question plus retrieved passages.</dd>
-        <dt>Output</dt>
-        <dd>Grounded answer with sources.</dd>
-        <dt>Where it runs</dt>
-        <dd>Google Colab NVIDIA Tesla T4 GPU.</dd>
-        <dt>Why it was chosen</dt>
-        <dd>Delivers strong instruction following (89.8% IFEval), a 262K native context window, and 201-language support in a fast, hybrid Gated DeltaNet architecture that fits comfortably on a Tesla T4 GPU.</dd>
       </dl>
     </article>
   </section>
