@@ -35,7 +35,7 @@ nav .home{grid-column:2;display:none;font-size:1.15rem;font-weight:bold}
   padding:.6rem 1rem;width:fit-content;max-width:80%;margin:1.8rem 0 1rem auto;
   white-space:pre-wrap;overflow-wrap:anywhere}
 .a{white-space:pre-wrap;overflow-wrap:anywhere}
-.src,.note{color:var(--muted);font-size:.9rem}
+.src,.note{color:var(--muted);font-size:.9rem;white-space:pre-wrap}
 footer{position:sticky;bottom:0;background:var(--bg);padding:.8rem 1.2rem 1.2rem}
 textarea{display:block;width:100%;max-width:var(--width);margin:0 auto;resize:none;
   font:1.05rem/1.5 var(--prompt);color:var(--ink);background:var(--field);
@@ -101,7 +101,8 @@ async function start() {
     api = c.api_url;
     const live = await call("/sources");   // also checks the server is alive
     const files = c.sources?.length ? c.sources : live.map(s => s.file);
-    $("srcbar").textContent = "Sources: " + files.join(" · ");
+    $("srcbar").textContent = (files[0] ?? "") + (files.length > 1 ? " and more..." : "");
+    $("srcbar").title = files.join(", ");
     $("list").replaceChildren(...files.map(f => Object.assign(document.createElement("li"), {textContent:f})));
     $("offline").hidden = true;
     $("files").hidden = $("footer").hidden = false;
@@ -120,7 +121,7 @@ $("box").addEventListener("keydown", async e => {
     const d = await call("/ask", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({question})}, 95000);
     out.textContent = d.answer;
-    if (d.sources.length) add("src", "Sources: " + [...new Set(d.sources.map(s => `${s.file} (p. ${s.page})`))].join(", "));
+        if (d.sources.length) add("src", "Sources:\n" + d.sources.map((s, i) => `[${i + 1}] ${s.file}${s.page ? ", p. " + s.page : ""}`).join("\n"));
   } catch (err) {
     if (err.status === 429) out.textContent = err.message;
     else if (err.status) out.textContent = "That prompt could not be answered. Please try again.";
