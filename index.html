@@ -34,6 +34,9 @@ nav .home{grid-column:2;display:none;font-size:1.15rem;font-weight:bold}
 .chatting #srcbar{display:block}
 .chatting #files{display:none}
 @media(max-width:700px){nav{font-size:.85rem}}
+.intro{text-align:center;color:var(--muted);margin:0 0 2rem}
+.chatting .intro{display:none}
+main:has(#files[hidden]) .intro{display:none}
 .q{font-family:var(--prompt);background:var(--bubble);border-radius:14px 14px 3px 14px;
   padding:.6rem 1rem;width:fit-content;max-width:80%;margin:1.8rem 0 1rem auto;
   white-space:pre-wrap;overflow-wrap:anywhere}
@@ -86,6 +89,12 @@ textarea:focus{outline:2px solid var(--accent)}
 <main>
   <h1 id="title">RAG from Scratch</h1>
   <p id="offline" role="status">Connecting…</p>
+  <p class="intro">Retrieval-Augmented Generation (RAG) is a technique that retrieves relevant passages
+    from your documents and gives them to a language model, so its answer is grounded in them.</p>
+  <p class="intro">Documents are split into overlapping chunks, embedded with multilingual-e5-base
+    and cached on Google Drive. Each question is embedded with the same model, and Qwen3.5-0.8B writes
+    a cited answer from the four closest chunks. A FastAPI backend, exposed through a Cloudflare tunnel,
+    serves the answer and sources to a GitHub Pages site.</p>
   <details id="files" open hidden>
     <summary>Currently retrieving results from the following files:</summary>
     <ul id="list"></ul>
