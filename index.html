@@ -191,9 +191,10 @@ $("box").addEventListener("keydown", async e => {
       catch { out.textContent = "The session has ended."; offline(); }
     }
   }
-  busy = false;
+    busy = false;
 });
-start();
+const guard = setTimeout(offline, 12000);
+start().finally(() => clearTimeout(guard));
 </script>
 </body>
 </html>
