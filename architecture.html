@@ -56,17 +56,17 @@ dd{margin:0;overflow-wrap:anywhere}
       <h2>Embedding model</h2>
       <dl>
         <dt>Name</dt>
-        <dd>multilingual-e5-large</dd>
+        <dd>multilingual-e5-base</dd>
         <dt>What it does</dt>
         <dd>Encodes document chunks and queries into dense semantic embeddings for similarity-based retrieval.</dd>
         <dt>Input</dt>
         <dd>Document text chunks and user queries.</dd>
         <dt>Output</dt>
-        <dd>1024-dimensional dense embedding vectors serialized in the JSON index.</dd>
+        <dd>768-dimensional normalized embedding vectors. Chunk embeddings are cached as a NumPy file on Google Drive.</dd>
         <dt>Where it runs</dt>
-        <dd>Google Colab.</dd>
+        <dd>Google Colab CPU.</dd>
         <dt>Why it was chosen</dt>
-        <dd>Provides strong cross-lingual semantic retrieval across English and Bengali with high-dimensional representations suited to heterogeneous RAG corpora.</dd>
+        <dd>Supports multilingual retrieval, including English and Bengali, and is smaller and faster than the large version.</dd>
       </dl>
     </article>
     <article class="model">
@@ -75,15 +75,15 @@ dd{margin:0;overflow-wrap:anywhere}
         <dt>Name</dt>
         <dd>Qwen3.5-0.8B</dd>
         <dt>What it does</dt>
-        <dd>Reads the best-matching retrieved passages and generates the final answer using only that provided context.</dd>
+        <dd>Reads the retrieved passages and writes a short answer, instructed to use only that context.</dd>
         <dt>Input</dt>
-        <dd>User query plus retrieved document passages.</dd>
+        <dd>User query plus the top four retrieved passages.</dd>
         <dt>Output</dt>
-        <dd>Grounded text answer with cited sources.</dd>
+        <dd>A short text answer with numbered citations.</dd>
         <dt>Where it runs</dt>
-        <dd>CPU (local or Google Colab CPU runtime).</dd>
+        <dd>Google Colab CPU.</dd>
         <dt>Why it was chosen</dt>
-        <dd>Ultra-lightweight 0.8B parameter footprint (under 2 GB at full precision, ~1 GB quantized) that runs efficiently on CPU without requiring a GPU, while retaining a 262K native context window, 201-language support, and a hybrid Gated DeltaNet architecture under an Apache 2.0 license.</dd>
+        <dd>Small enough to run without a GPU, with support for 201 languages and dialects, a 262K-token maximum context, a hybrid Gated DeltaNet architecture and an Apache 2.0 license.</dd>
       </dl>
     </article>
   </section>
