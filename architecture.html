@@ -66,6 +66,23 @@ dd{margin:0;overflow-wrap:anywhere}
         <dd>Provides strong cross-lingual semantic retrieval across English and Bengali with high-dimensional representations suited to heterogeneous RAG corpora.</dd>
       </dl>
     </article>
+    <article class="model">
+    <h2>Text generator</h2>
+      <dl>
+        <dt>Name</dt>
+        <dd>Qwen3.5-0.8B</dd>
+        <dt>What it does</dt>
+        <dd>Reads the best-matching retrieved passages and generates the final answer using only that provided context.</dd>
+        <dt>Input</dt>
+        <dd>User query plus retrieved document passages.</dd>
+        <dt>Output</dt>
+        <dd>Grounded text answer with cited sources.</dd>
+        <dt>Where it runs</dt>
+        <dd>CPU (local or Google Colab CPU runtime).</dd>
+        <dt>Why it was chosen</dt>
+        <dd>Ultra-lightweight 0.8B parameter footprint (under 2 GB at full precision, ~1 GB quantized) that runs efficiently on CPU without requiring a GPU, while retaining a 262K native context window, 201-language support, and a hybrid Gated DeltaNet architecture under an Apache 2.0 license.</dd>
+      </dl>
+    </article>
   </section>
 </main>
 </body>
