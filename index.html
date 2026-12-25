@@ -7,7 +7,7 @@
 <style>
 :root{
   --bg:#fffff9; --ink:#2b261d; --muted:#756b59; --accent:#2f5d50;
-  --bubble:#e9dfca; --field:#fbf7ec; --line:#cdbf9f;
+  --bubble:#e9dfca; --field:#fbf7ec; --line:#fffff9;
   --serif: "DM Sans", sans-serif;
   --prompt:Aptos,"Segoe UI",Carlito,Calibri,sans-serif;
   --title-size:2.2rem; --width:68rem;
@@ -43,6 +43,31 @@ textarea{display:block;width:100%;max-width:var(--width);margin:0 auto;resize:no
 textarea:focus{outline:2px solid var(--accent)}
 #offline{text-align:center}
 [hidden]{display:none!important}
+  #chat > *{scroll-margin-bottom:7rem}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateX(16px)}}
+@keyframes shimmer{to{background-position:-100% 0}}
+
+/* title collapse */
+.leaving h1,.leaving #files{opacity:0;transform:translateY(-14px);
+  transition:opacity .4s,transform .4s}
+.chatting nav .home,.chatting #srcbar{animation:fade .4s}
+
+/* prompt bubble */
+.q{animation:rise .35s ease-out}
+
+/* shimmer while waiting */
+.wait{color:transparent;background:linear-gradient(100deg,var(--muted) 40%,var(--ink) 50%,var(--muted) 60%) 200% 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:shimmer 1.6s linear infinite}
+
+/* word-by-word reveal, then sources */
+.w{opacity:0;animation:fade .3s ease-out forwards}
+.src{opacity:0;animation:fade .4s ease-out forwards}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .w,.src{opacity:1!important}
+}
 </style>
 </head>
 <body>
@@ -108,21 +133,54 @@ async function start() {
     $("files").hidden = $("footer").hidden = false;
     } catch (e) { console.error(e); offline(); }
 }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function reveal(el, text) {
+  if (reduce) { el.textContent = text; return 0; }
+  const parts = text.split(/(\s+)/);
+  const step = Math.min(30, 1500 / Math.max(1, parts.length / 2));
+  const frag = document.createDocumentFragment();
+  let i = 0;
+  for (const p of parts) {
+    if (!p || /^\s+$/.test(p)) { frag.append(p); continue; }
+    const s = document.createElement("span");
+    s.className = "w"; s.textContent = p;
+    s.style.animationDelay = i++ * step + "ms";
+    frag.append(s);
+  }
+  el.replaceChildren(frag);
+  return i * step + 300;
+}
 $("box").addEventListener("keydown", async e => {
   if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
   e.preventDefault();
   const question = $("box").value.trim();
   if (!question || busy) return;
   busy = true; $("box").value = "";
-  document.body.classList.add("chatting"); $("files").open = false;
+  if (!document.body.classList.contains("chatting")) {
+    document.body.classList.add("leaving");
+    await new Promise(r => setTimeout(r, reduce ? 0 : 400));
+    document.body.classList.add("chatting");
+  }
   add("q", question);
-  const out = add("a", "Retrieving… this can take a while if others are waiting.");
+  const out = add("a wait", "Retrieving… 0s");
+  const t0 = Date.now();
+  const tick = setInterval(() => {
+    out.textContent = `Retrieving… ${Math.floor((Date.now() - t0) / 1000)}s`;
+  }, 1000);
   try {
     const d = await call("/ask", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({question})}, 95000);
-    out.textContent = d.answer;
-        if (d.sources.length) add("src", "Sources:\n" + d.sources.map((s, i) => `[${i + 1}] ${s.file}${s.page ? ", p. " + s.page : ""}`).join("\n"));
+    clearInterval(tick); out.classList.remove("wait");
+    const total = reveal(out, d.answer);
+    out.scrollIntoView({block:"end"});
+    if (d.sources.length) add("src", "Sources:\n" + d.sources.map((s, i) =>
+    
+    if (d.sources.length) add("src", "Sources:\n" + d.sources.map((s, i) =>
+      `[${i + 1}] ${s.file}${s.page ? ", p. " + s.page : ""}`).join("\n")
+    ).style.animationDelay = total + "ms";
   } catch (err) {
+    clearInterval(tick); out.classList.remove("wait");
     if (err.status === 429) out.textContent = err.message;
     else if (err.status) out.textContent = "That prompt could not be answered. Please try again.";
     else {
