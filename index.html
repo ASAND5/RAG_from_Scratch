@@ -90,11 +90,11 @@ textarea:focus{outline:2px solid var(--accent)}
   <h1 id="title">RAG from Scratch</h1>
   <p id="offline" role="status">Connecting…</p>
   <p class="intro">Retrieval-Augmented Generation (RAG) is a workflow that retrieves relevant passages
-    from given documents and utilizes a language model to generate answers from them.</p>
-  <p class="intro">Documents are split into overlapping chunks, embedded with multilingual-e5-base
+    from given documents and uses a language model to generate answers from them.</p>
+  <p class="intro">Documents are split into overlapping chunks, which are embedded with multilingual-e5-base
     and cached on Google Drive. Each question is embedded with the same model, and Qwen3.5-0.8B writes
-    a cited answer from the four closest chunks. The backend running on Google Colab exposed through a Cloudflare tunnel
-    serves the answers and deployed GitHub.</p>
+    a cited answer from the four closest chunks. The backend, running on Google Colab and exposed through a Cloudflare tunnel,
+    serves the answers to the site deployed on GitHub Pages.</p>
   <details id="files" open hidden>
     <summary>Currently retrieving results from the following files:</summary>
     <ul id="list"></ul>
